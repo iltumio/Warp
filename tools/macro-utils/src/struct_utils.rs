@@ -46,7 +46,7 @@ pub fn expand(attr: TokenStream, input: TokenStream) -> Result<TokenStream> {
                     .any(|attr| attr.path().is_ident("skip"))
                 {
                     let is_async = function.sig.asyncness.is_some();
-                    if matches!(function.vis, Visibility::Public(_) | Visibility::Inherited) {
+                    if matches!(function.vis, Visibility::Public(_)) {
                         let id = function.sig.ident.to_string();
                         functions.push(quote! {
                             (#id, #is_async)

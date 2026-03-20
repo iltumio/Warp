@@ -1402,8 +1402,8 @@ impl PartialEq for Location {
 
 impl Eq for Location {}
 
-#[async_trait::async_trait]
 #[impl_funcs(name = "raygun_impls")]
+#[async_trait::async_trait]
 pub trait RayGun:
     RayGunStream
     + RayGunGroupConversation
@@ -1571,6 +1571,7 @@ pub trait RayGun:
     async fn unarchived_conversation(&mut self, conversation_id: Uuid) -> Result<(), Error>;
 }
 
+#[impl_funcs(name = "raygun_group_conversation_impls")]
 #[async_trait::async_trait]
 pub trait RayGunGroupConversation: Sync + Send {
     /// Update conversation name
@@ -1590,8 +1591,8 @@ pub trait RayGunGroupConversation: Sync + Send {
     }
 }
 
-#[async_trait::async_trait]
 #[impl_funcs(name = "raygun_attachment_impls")]
+#[async_trait::async_trait]
 pub trait RayGunAttachment: Sync + Send {
     /// Send files to a conversation.
     /// If no files is provided in the array, it will throw an error
@@ -1629,8 +1630,8 @@ pub trait RayGunAttachment: Sync + Send {
     }
 }
 
-#[async_trait::async_trait]
 #[impl_funcs(name = "raygun_stream_impls")]
+#[async_trait::async_trait]
 pub trait RayGunStream: Sync + Send {
     /// Subscribe to an stream of events from the conversation
     async fn get_conversation_stream(&mut self, _: Uuid) -> Result<MessageEventStream, Error> {
@@ -1643,8 +1644,8 @@ pub trait RayGunStream: Sync + Send {
     }
 }
 
-#[async_trait::async_trait]
 #[impl_funcs(name = "raygun_events_impls")]
+#[async_trait::async_trait]
 pub trait RayGunEvents: Sync + Send {
     /// Send an event to a conversation
     async fn send_event(&mut self, _: Uuid, _: MessageEvent) -> Result<(), Error> {
@@ -1657,8 +1658,8 @@ pub trait RayGunEvents: Sync + Send {
     }
 }
 
-#[async_trait::async_trait]
 #[impl_funcs(name = "raygun_conversations_impls")]
+#[async_trait::async_trait]
 pub trait RayGunConversationInformation: Sync + Send {
     /// Set a description to a conversation
     async fn set_conversation_description(

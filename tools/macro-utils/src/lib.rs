@@ -15,11 +15,11 @@ mod struct_utils;
 /// /// For structs
 /// #[impl_funcs(name="get_all_impls")] /// Optional name parameter. If not present will be called functions
 /// impl A {
-///     fn some_method_a() {}
+///     pub fn some_method_a() {}
 ///
-///     fn some_method_b() {}
+///     pub fn some_method_b() {}
 ///
-///     async fn some_async_method_c() {}
+///     pub async fn some_async_method_c() {}
 /// }
 /// assert_eq!([("some_method_a", false), ("some_method_b", false), ("some_async_method_c", true)], A::get_all_impls());
 ///

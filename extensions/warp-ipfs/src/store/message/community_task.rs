@@ -2350,13 +2350,17 @@ impl CommunityTask {
         if permissions.is_empty() {
             return Err(Error::InvalidPermission);
         }
+        let mut changed = false;
         for permission in &permissions {
             if self.document.permissions.contains_key(permission) {
                 self.document.permissions.swap_remove(permission);
-                self.set_document().await?;
+                changed = true;
             } else if permissions.len() == 1 {
                 return Err(Error::PermissionAlreadyGranted);
             }
+        }
+        if changed {
+            self.set_document().await?;
         }
 
         let _ = self
